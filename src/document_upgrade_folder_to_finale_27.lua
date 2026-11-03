@@ -238,6 +238,12 @@ local function collect_upgrade_tasks(root_folder)
                         and has_finale_binary_banner(source_path)
                     if normalized_extension == MUS_EXTENSION or normalized_extension == MUSX_EXTENSION
                         or is_bannered_finale_file then
+                        if is_bannered_finale_file then
+                            -- Bannered files have no real Finale extension: treat the whole name as the base name
+                            -- so "Percussion.I" is not split into "Percussion" + ".I".
+                            file_name = item_utf8
+                            normalized_extension = ""
+                        end
                         table.insert(tasks, {
                             folder = folder_utf8,
                             file_name = file_name,
